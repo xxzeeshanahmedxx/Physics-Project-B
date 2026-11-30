@@ -219,7 +219,7 @@ stretchSlides();window.addEventListener('resize',stretchSlides);window.visualVie
 
 let photoPlayer=null,photoTarget=null;
 function matchPhotoPlayback(){if(!photoPlayer)return;if(paused)photoPlayer.pause();else if(photoPlayer.playState==='paused')photoPlayer.play()}
-window.syncSlideDrift=function(){const target=s[n].matches('.cover,.closing')?s[n].querySelector('figure img'):null;if(photoTarget===target)return;if(photoPlayer)photoPlayer.cancel();photoTarget=target;photoPlayer=null;if(!target)return;
+window.syncSlideDrift=function(){return;const target=s[n].matches('.cover,.closing')?s[n].querySelector('figure img'):null;if(photoTarget===target)return;if(photoPlayer)photoPlayer.cancel();photoTarget=target;photoPlayer=null;if(!target)return;
  const sign=n%2?-1:1,rx=1.30,ry=.34,scale=1.052;
  // A shallow closed ellipse: vertical movement carries the camera through each horizontal turn.
  const frames=Array.from({length:121},(_,i)=>{const a=2*Math.PI*(i%120)/120;return {offset:i/120,transform:`translate3d(${sign*rx*Math.sin(a)}%,${ry*Math.cos(a)}%,0) scale(${scale})`}});
