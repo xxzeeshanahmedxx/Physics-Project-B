@@ -56,7 +56,7 @@ function gate(status, error) {
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23183632'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.6' fill='none' stroke='%23f4f0e5' stroke-width='1.6' transform='rotate(-30 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='4.6' fill='none' stroke='%23b35d3d' stroke-width='1.6' transform='rotate(30 16 16)'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f4f0e5'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <style>
 html,body{margin:0;min-height:100%;background:#dbd9d0;color:#183632;font-family:Arial,Helvetica,sans-serif}
-body{display:grid;place-items:center;padding:6vw}
+body{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:6vw}
 main{width:min(100%,26rem);border-top:1px solid #9ba89b;padding-top:1.5rem}
 .badge{display:flex;align-items:center;gap:.7rem;margin:0 0 1.1rem;font:600 .72rem/1 monospace;letter-spacing:.14em;text-transform:uppercase;color:#41574f}
 .badge:before{content:"";width:2rem;border-top:2px solid #b35d3d}
