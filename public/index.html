@@ -127,7 +127,7 @@ section.on figure,section.on figure img,section.on .meter,section.on .copy h1,se
 }
 @media screen{
 section.departing{display:block;z-index:1;pointer-events:none}
-section.arriving{z-index:2}
+section.arriving{z-index:2}.arriving,.arriving:before{box-shadow:none!important}.arriving:before{display:none!important}
 }
 @media screen{
 section.arriving{box-shadow:-8px 0 32px #081a1d66}
@@ -203,15 +203,10 @@ function revealPage(from,to){
  const still=document.body.classList.contains('still');
  const plate=from.querySelector('figure img');if(plate)plate.style.transform=getComputedStyle(plate).transform;
  from.classList.add('departing');from.inert=true;to.classList.add('arriving');
- const sign=document.body.dataset.dir==='back'?-1:1,opts={duration:900,easing:'cubic-bezier(.45,.035,.19,1)',fill:'both'}
- ,fade={duration:620,easing:'ease',fill:'both'},soft={duration:520,easing:'ease',fill:'both'};
- // Every slide change crossfades; the lateral push is added only when motion is welcome.
- const entering=to.animate(still
-  ?[{opacity:0},{opacity:1}]
-  :[{transform:`translate3d(${sign*100}%,0,0)`,opacity:0},{transform:'translate3d(0,0,0)',opacity:1}],still?fade:opts);
- const leaving=from.animate(still
-  ?[{opacity:1},{opacity:0}]
-  :[{transform:'translate3d(0,0,0)',filter:'brightness(1)',opacity:1},{transform:`translate3d(${-sign*20}%,0,0)`,filter:'brightness(.73)',opacity:0}],still?soft:opts);
+ // One transition for every slide: a straight crossfade, nothing travels.
+ const fade={duration:620,easing:'ease',fill:'both'};
+ const entering=to.animate([{opacity:0},{opacity:1}],fade);
+ const leaving=from.animate([{opacity:1},{opacity:0}],fade);
  const clear=()=>{if(finishTransition!==clear)return;finishTransition=null;entering.onfinish=null;entering.cancel();leaving.cancel();from.classList.remove('departing');from.inert=false;to.classList.remove('arriving');if(plate)plate.style.removeProperty('transform')};
  finishTransition=clear;entering.onfinish=clear;
 }
