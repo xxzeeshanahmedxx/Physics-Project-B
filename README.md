@@ -12,7 +12,7 @@ Live: <https://project.class9hub.com>
 | --- | --- |
 | `public/index.html` | The whole deck: markup, styles, script and drawn visuals in one file (~48 KB). |
 | `public/img/` | 29 WebP stills, one per slide plus three portraits, 1.2 MB in total. |
-| `public/audio/` | 23 short MP3 clips for heading narration; the Physics, Space & time and Questions pages are deliberately silent. |
+| `public/audio/` | 24 short MP3 clips for heading narration; the Space & time and Questions pages are deliberately silent. |
 | `public/404.html` | Styled not-found page. |
 | `public/_headers` | `no-store` plus standard hardening headers for every asset. |
 | `public/robots.txt` | Keeps the private deck out of search engines. |
