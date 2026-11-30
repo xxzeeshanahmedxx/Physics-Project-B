@@ -1,7 +1,7 @@
 # Scope of Physics
 
 A single-file, self-contained visual deck on the scope of physics built with plain
-HTML, CSS and SVG — twelve branches and six fields, 25 slides — served behind a
+HTML, CSS and SVG — twelve branches and six fields, 26 slides — served behind a
 password gate from a Cloudflare Worker.
 
 Live: <https://project.class9hub.com>
@@ -11,8 +11,8 @@ Live: <https://project.class9hub.com>
 | Path | What it is |
 | --- | --- |
 | `public/index.html` | The whole deck: markup, styles, script and drawn visuals in one file (~48 KB). |
-| `public/img/` | 28 WebP stills, one per slide, 1.2 MB in total. |
-| `public/audio/` | 25 short MP3 clips, one per slide, used for heading narration. |
+| `public/img/` | 29 WebP stills, one per slide plus three portraits, 1.2 MB in total. |
+| `public/audio/` | 23 short MP3 clips for heading narration; the Physics, Space & time and Questions pages are deliberately silent. |
 | `public/404.html` | Styled not-found page. |
 | `public/_headers` | `no-store` plus standard hardening headers for every asset. |
 | `public/robots.txt` | Keeps the private deck out of search engines. |
