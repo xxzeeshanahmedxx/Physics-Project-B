@@ -1,0 +1,3 @@
+# Private presentation: nothing here is meant to be indexed or crawled.
+User-agent: *
+Disallow: /
