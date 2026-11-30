@@ -58,9 +58,7 @@ button:disabled{opacity:.3}
 .on.cover img,.on.closing img{animation:push 9s ease-out both}
 @keyframes push{from{transform:scale(1)}to{transform:scale(1.055)}}
 body.still *,body.still *:after{animation:none!important;transition:none!important}
-@media (prefers-reduced-motion:reduce){
 *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
 @media print{
 @page{size:320mm 180mm;margin:0}
 *{print-color-adjust:exact;-webkit-print-color-adjust:exact;animation:none!important;transition:none!important}
@@ -220,7 +218,7 @@ stretchSlides();window.addEventListener('resize',stretchSlides);window.visualVie
 
 let photoPlayer=null,photoTarget=null;
 function matchPhotoPlayback(){if(!photoPlayer)return;if(paused)photoPlayer.pause();else if(photoPlayer.playState==='paused')photoPlayer.play()}
-window.syncSlideDrift=function(){const target=s[n].matches('.cover,.closing')?s[n].querySelector('figure img'):null;if(photoTarget===target)return;if(photoPlayer)photoPlayer.cancel();photoTarget=target;photoPlayer=null;if(!target)return;
+window.syncSlideDrift=function(){return;const target=s[n].matches('.cover,.closing')?s[n].querySelector('figure img'):null;if(photoTarget===target)return;if(photoPlayer)photoPlayer.cancel();photoTarget=target;photoPlayer=null;if(!target)return;
  const sign=n%2?-1:1,rx=1.30,ry=.34,scale=1.052;
  // A shallow closed ellipse: vertical movement carries the camera through each horizontal turn.
  const frames=Array.from({length:121},(_,i)=>{const a=2*Math.PI*(i%120)/120;return {offset:i/120,transform:`translate3d(${sign*rx*Math.sin(a)}%,${ry*Math.cos(a)}%,0) scale(${scale})`}});
@@ -230,7 +228,7 @@ window.syncSlideDrift=function(){const target=s[n].matches('.cover,.closing')?s[
 let stopWriting=()=>{};
 window.writeSlide=function(afterPush=false){
  stopWriting();if(n===0||matchMedia('print').matches)return;
- const page=s[n],heading=page.querySelector('h1'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const page=s[n],heading=page.querySelector('h1'),reduced=true;
  if(reduced)return;
  const delay=afterPush&&finishTransition?630:0;
  const rise=!reduced&&heading.animate?heading.animate([{opacity:0,transform:'translateY(13px)'},{opacity:1,transform:'translateY(0)'}],{delay,duration:510,easing:'cubic-bezier(.2,.68,.26,1)',fill:'both'}):null;
