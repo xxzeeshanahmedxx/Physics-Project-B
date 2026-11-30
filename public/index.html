@@ -203,10 +203,9 @@ function revealPage(from,to){
  const still=document.body.classList.contains('still');
  const plate=from.querySelector('figure img');if(plate)plate.style.transform=getComputedStyle(plate).transform;
  from.classList.add('departing');from.inert=true;to.classList.add('arriving');
- // One transition for every slide: a straight crossfade, nothing travels.
- const fade={duration:620,easing:'ease',fill:'both'};
- const entering=to.animate([{opacity:0},{opacity:1}],fade);
- const leaving=from.animate([{opacity:1},{opacity:0}],fade);
+ // A quiet hand-over: the old page steps back quickly, the new one settles in.
+ const entering=to.animate([{opacity:0},{opacity:1}],{duration:360,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'});
+ const leaving=from.animate([{opacity:1},{opacity:0}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'both'});
  const clear=()=>{if(finishTransition!==clear)return;finishTransition=null;entering.onfinish=null;entering.cancel();leaving.cancel();from.classList.remove('departing');from.inert=false;to.classList.remove('arriving');if(plate)plate.style.removeProperty('transform')};
  finishTransition=clear;entering.onfinish=clear;
 }
