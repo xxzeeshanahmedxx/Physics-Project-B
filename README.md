@@ -54,4 +54,5 @@ Wrangler uploads `public/` as static assets and publishes `src/worker.js` to the
 - The deck has no dependencies, no build step and no external requests — open
   `public/index.html` directly to work on it locally.
 - Keyboard: arrows / space move between slides, `P` (or `M`) toggles narration.
+- On the Questions page, click a question (or Tab to it and press Enter) to show its answer at the foot of the page; click it again to close.
 - Since the page is `no-store`, a redeploy is picked up on the next reload.
